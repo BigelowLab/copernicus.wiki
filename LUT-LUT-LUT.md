@@ -1,4 +1,4 @@
-Yikes!  There are so many products and datasets, how does one keep track of things so that automated data harvesting can be realized? So many questions; these can be lumped into three groups: PRODUCTS, DATASETS and VARIABLES.  We use LUTs to keep track of these.  Some of the LUTS commingle elements from two or more groups.
+Yikes!  There are so many products and datasets, how does one keep track of things so that automated data harvesting can be realized? So many questions; these can be lumped into three groups: PRODUCTS, DATASETS and VARIABLES.  We use LUTs (look up tables) to keep track of these.  Some of the LUTS commingle elements from two or more groups.
 
 # PRODUCTS 
 
