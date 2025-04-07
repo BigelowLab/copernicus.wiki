@@ -21,13 +21,17 @@ $ mindepth      <dbl> 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 $ maxdepth      <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
 ```
 
-# DATASETS What variables does each dataset contain?
+Use `copernicus::product_lut("GLOBAL_MULTIYEAR_PHY_001_030")` (using your own product_id) to retrieve the lut.  See `copernicus::create_lut(product_id)` for help creating the product lut. 
+
+# DATASETS 
+
++ What variables does each dataset contain?
 
 See [the section above](#PRODUCTS)
 
-# DATASETS Over what time range (interval?) are datasets provided?
++ Over what time range (interval?) are datasets provided?
 
-A given product is said to cover a certain range in time, but a given dataset within that product family may or may not cover the full time range.  At this time, one must manually create a LUT such at this...
+  A given product is said to cover a certain range in time, but a given dataset within that product family may or may not cover the full time range.  At this time, one must manually create a LUT such at this...
 
 ```
 $ product_id <chr> "GLOBAL_ANALYSISFORECAST_BGC_001_028", "GLOBAL_ANALYSISFORECAST…
@@ -35,10 +39,17 @@ $ dataset_id <chr> "cmems_mod_glo_bgc-bio_anfc_0.25deg_P1D-m", "cmems_mod_glo_bg
 $ start_date <date> 2022-01-01, 2021-10-01, 2022-01-01, 2021-10-01, 2022-01-01, 20…
 $ end_date   <date> NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA…
 ```
-As I understand the proposed work at Copernicus/CMEMS work is underway to provide a catalog that defines the time coverage for each dataset.  Until that happens we are stuck with manually crafting the above. Literally, we start with a two column table (product_id and dataset_id) and then visit the [product file browser](https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_PHY_001_024/files?subdataset=cmems_mod_glo_phy_anfc_0.083deg_P1D-m_202406) and manually record the first and last date. Where the `end_date` is NA it means the product is likely a forecast and changes daily.
+  
+  As I understand the proposed work at Copernicus/CMEMS work is underway to provide a catalog that defines the time coverage for each dataset.  Until that happens we are stuck with manually crafting the above. Literally, we start with a two column table (product_id and dataset_id) and then visit the [product file browser](https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_PHY_001_024/files?subdataset=cmems_mod_glo_phy_anfc_0.083deg_P1D-m_202406) and manually record the first and last date. Where the `end_date` is NA it means the product is likely a forecast and changes daily.
+
+Use `copernicus::product_lut("dataset_metadata")` to retrieve this manually curated look up table.
  
-# VARIABLES What depth(s) are the variables recorded?
+# VARIABLES 
 
-# VARIABLES What metadata are associated with each variable.
++ What depth(s) are the variables recorded?
+  
+  Hmmm.  You have to spend time with each dataset.  At this point we are only interested in surface, bottom and mixed-layer depths so we haven't tackled it.
 
-See [PRODUCTS](#PRODUCTS) section above.
++ What metadata are associated with each variable.
+
+  See [PRODUCTS](#PRODUCTS) section above.  It has the short_name, standard_name and units for each.
